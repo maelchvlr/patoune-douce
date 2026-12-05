@@ -248,7 +248,7 @@ const ANIMAUX = [
     espece: "Chien",
     age: "1 an",
     sexe: "Mâle",
-    lieu: "En garderie à Montpellier",
+    lieu: "En garderie à Lunel-Viel",
     badge: "Cherche aussi famille d'accueil",
     urgent: true,
     photos: ["charly-1","charly-2","charly-3","charly-4","charly-5"],
@@ -258,13 +258,15 @@ const ANIMAUX = [
       texte: "Il cherche une famille adoptante, mais aussi une famille d'accueil prête à faire un travail d'éducation avec lui."
     },
     sections: [
-      { titre: "Son histoire", texte: "Charly est un jeune chien qui n'a pas eu le bonheur de trouver un foyer aimant et compréhensif depuis le début de sa vie. Il a donc un retard d'éducation." },
-      { titre: "Caractère", texte: "C'est un peureux, qui a tendance à grogner quand il a peur. Il est très réceptif à tous les bruits." },
+      { titre: "Son histoire", texte: "Charly est un jeune chien qui, malheureusement, n'a pas encore eu la chance de connaître la stabilité, la bienveillance et l'accompagnement dont il avait besoin pour bien grandir. Son parcours a laissé quelques lacunes dans son éducation, et il aura besoin de temps, de patience et de douceur pour apprendre à faire confiance et trouver ses repères." },
+      { titre: "Caractère", texte: [
+        "Charly est un chien sensible et craintif, qui peut avoir tendance à grogner lorsqu'il se sent en insécurité ou qu'il a peur. Il est également très réceptif aux bruits de son environnement, auxquels il peut facilement réagir.",
+        "Derrière ses craintes se cache un jeune chien qui a besoin d'être rassuré, compris et accompagné avec douceur, sans jamais le brusquer."
+      ]},
       { titre: "Famille idéale", liste: [
-        "Une famille connaissant les chiens et prête à travailler sur son éducation",
-        "Un environnement calme",
-        "Une famille présente : il a peur tout seul et peut aboyer ou pleurer",
-        "Pas de chat : il ne s'entend pas avec eux"
+        "Une famille connaissant bien les chiens, prête à s'investir dans son éducation et à l'accompagner avec patience et bienveillance.",
+        "Une famille suffisamment présente, car la solitude est difficile pour lui. Lorsqu'il se retrouve seul, il peut exprimer son mal-être en aboyant ou en pleurant.",
+        "Un foyer sans chat, car la cohabitation avec eux n'est pas possible."
       ]},
     ]
   },
@@ -321,7 +323,7 @@ const contenu = document.getElementById("fiche-contenu");
 function section(s){
   let h = `<section><h3>${esc(s.titre)}</h3>`;
   if (s.intro) h += `<p>${esc(s.intro)}</p>`;
-  if (s.texte) h += `<p>${esc(s.texte)}</p>`;
+  if (s.texte) h += [].concat(s.texte).map(t => `<p>${esc(t)}</p>`).join("");
   if (s.liste) h += `<ul${s.intro ? ' style="margin-top:8px"' : ""}>${s.liste.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
   return h + `</section>`;
 }
