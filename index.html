@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patoune Douce · Nos animaux à l'adoption</title>
+<meta name="description" content="Les chats et chiens de l'association Patoune Douce qui cherchent une famille, autour de Montpellier.">
+<link rel="icon" href="images/logo-bleu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ciel:#D9E2F1;
+    --ciel-2:#EEF2F9;
+    --bleu:#31497A;
+    --bleu-fonce:#243862;
+    --noir:#000;
+    --blanc:#fff;
+    --rouge:#D63B35;
+    --radius:28px;
+    --titre:"Rammetto One", "Arial Black", sans-serif;
+    --texte:"Nunito", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--texte);color:var(--bleu-fonce);background:var(--blanc);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- En-tête ---------- */
+  header{background:var(--ciel)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:54px;height:auto}
+  .brand span{font-family:var(--titre);font-size:1.05rem;color:var(--bleu);letter-spacing:.02em}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:800 .9rem/1 var(--texte);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s ease, background .15s ease}
+  .pill:hover{transform:translateY(-2px)}
+  .pill:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+  .pill.bleu{background:var(--bleu);color:var(--blanc)}
+  .pill.bleu:hover{background:var(--bleu-fonce)}
+  .pill.noir{background:var(--noir);color:var(--blanc)}
+  .pill.blanc{background:var(--blanc);color:var(--bleu)}
+  .pill.ciel{background:var(--ciel);color:var(--bleu)}
+  .pill svg{width:18px;height:18px;flex:none}
+
+  .intro{padding:56px 0 72px;text-align:center;position:relative;overflow:hidden}
+  .intro h1{font-family:var(--titre);font-weight:400;color:var(--bleu);font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.1;text-transform:uppercase}
+  .intro p{margin-top:14px;font-size:1.1rem;font-weight:600;opacity:.85}
+  .paws{position:absolute;inset:0;pointer-events:none;color:var(--bleu);opacity:.1}
+  .paws svg{position:absolute;width:56px}
+
+  /* ---------- Grille ---------- */
+  main{padding:64px 0 88px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px}
+  .card{background:var(--ciel);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(36,56,98,.45)}
+  .card:focus-visible{outline:3px solid var(--bleu);outline-offset:4px}
+  .card .photo{position:relative;aspect-ratio:4/4.3;overflow:hidden;margin:12px 12px 0;border-radius:calc(var(--radius) - 10px)}
+  .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .photo img{transform:scale(1.04)}
+  .badge{position:absolute;left:12px;top:12px;background:var(--bleu);color:var(--blanc);font:800 .72rem/1 var(--texte);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+  .badge.urgent{background:var(--rouge)}
+  .card .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h2{font-family:var(--titre);font-weight:400;font-size:1.7rem;line-height:1.1;text-transform:uppercase;color:var(--bleu)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .meta span{background:var(--blanc);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700}
+  .lieu{display:flex;align-items:center;gap:6px;font-size:.92rem;font-weight:600;opacity:.85}
+  .lieu svg{width:16px;height:16px;flex:none}
+  .card .more{margin-top:auto;padding-top:8px;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+  .card .more svg{width:18px;transition:transform .2s ease}
+  .card:hover .more svg{transform:translateX(4px)}
+
+  /* ---------- Contact ---------- */
+  #contact{background:var(--bleu);color:var(--blanc);padding:72px 0;text-align:center}
+  #contact img{width:110px;margin:0 auto 18px}
+  #contact h2{font-family:var(--titre);font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;line-height:1.15}
+  #contact p{margin:12px auto 28px;max-width:520px;font-size:1.05rem;opacity:.9}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .coords{margin-top:22px;font-size:.95rem;opacity:.85}
+  .coords a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+  footer{background:var(--bleu-fonce);color:rgba(255,255,255,.7);text-align:center;font-size:.85rem;padding:18px 0}
+
+  /* ---------- Fiche (modale) ---------- */
+  dialog{border:0;padding:0;margin:auto;width:min(1040px,100% - 24px);max-height:calc(100dvh - 24px);border-radius:var(--radius);background:var(--blanc);color:var(--bleu-fonce);overflow:hidden}
+  dialog::backdrop{background:rgba(20,32,58,.6);backdrop-filter:blur(3px)}
+  dialog[open]{animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+  .fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);height:min(780px,100dvh - 24px)}
+  .gal{background:var(--ciel);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+  .gal .main{flex:1;min-height:0;border-radius:20px;overflow:hidden;background:var(--bleu)}
+  .gal .main img{width:100%;height:100%;object-fit:cover}
+  .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+  .thumbs button{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:none;opacity:.7;transition:opacity .15s}
+  .thumbs button[aria-current="true"]{border-color:var(--bleu);opacity:1}
+  .thumbs button:hover{opacity:1}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .info{padding:36px 36px 32px;overflow-y:auto}
+  .info h2{font-family:var(--titre);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1;text-transform:uppercase;color:var(--bleu)}
+  .info .sous{margin-top:8px;font-weight:700;opacity:.8}
+  .faits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0}
+  .faits div{background:var(--ciel-2);border-radius:14px;padding:10px 14px}
+  .faits dt{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+  .faits dd{font-weight:700}
+  .note{background:var(--bleu);color:var(--blanc);border-radius:18px;padding:16px 18px;margin-bottom:22px;font-weight:600}
+  .note strong{display:block;font-family:var(--titre);font-weight:400;text-transform:uppercase;font-size:.95rem;margin-bottom:4px}
+  .info section{margin-bottom:18px}
+  .info h3{font:800 .8rem/1.2 var(--texte);text-transform:uppercase;letter-spacing:.08em;color:var(--bleu);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .info h3::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--bleu)}
+  .info p + p{margin-top:8px}
+  .info ul{list-style:none;display:grid;gap:6px}
+  .info li{padding-left:22px;position:relative}
+  .info li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--bleu)}
+  .cta{position:sticky;bottom:-32px;margin:26px -36px -32px;padding:18px 36px 24px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 26%);display:flex;flex-wrap:wrap;gap:10px}
+  .close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--blanc);color:var(--bleu);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .close svg{width:20px}
+
+  @media (max-width:760px){
+    .bar .pill{padding:10px 16px;font-size:.78rem}
+    .brand span{display:none}
+    .fiche{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;max-height:calc(100dvh - 24px);overflow-y:auto}
+    .gal .main{aspect-ratio:1/1;flex:none}
+    .info{overflow:visible;padding:26px 22px 22px}
+    .cta{margin:22px -22px -22px;padding:16px 22px 20px;bottom:0}
+    .faits{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cta{flex-wrap:nowrap}
+    .cta .pill{flex:1;padding:12px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Patoune Douce, accueil">
+      <img src="images/logo-bleu.png" alt="">
+      <span>PATOUNE DOUCE</span>
+    </a>
+    <a class="pill bleu" href="#contact">Nous contacter</a>
+  </div>
+  <div class="intro">
+    <div class="paws" aria-hidden="true" id="paws"></div>
+    <div class="wrap">
+      <h1>Ils cherchent<br>une famille</h1>
+      <p id="compteur"></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grille"></div>
+</main>
+
+<section id="contact">
+  <div class="wrap">
+    <img src="images/logo-blanc.png" alt="Logo Patoune Douce">
+    <h2>Un coup de cœur ?</h2>
+    <p>Écrivez-nous pour en savoir plus, adopter ou devenir famille d'accueil.</p>
+    <div class="actions">
+      <a class="pill blanc" id="wa-general" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+        WhatsApp
+      </a>
+      <a class="pill noir" id="mail-general">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        E-mail
+      </a>
+    </div>
+    <p class="coords">
+      <a id="tel-general"></a> · <a id="mail-texte"></a>
+    </p>
+  </div>
+</section>
+
+<footer>© <span id="annee"></span> Association Patoune Douce · Montpellier</footer>
+
+<dialog id="fiche" aria-labelledby="fiche-nom">
+  <button class="close" type="button" aria-label="Fermer la fiche" data-close>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="fiche" id="fiche-contenu"></div>
+</dialog>
+
+<script>
+/* =====================================================================
+   CONTACT DE L'ASSOCIATION
+   ===================================================================== */
+const CONTACT = {
+  telAffiche: "07 59 71 04 83",
+  whatsapp:   "33759710483",          // numéro au format international, sans + ni espaces
+  email:      "wolfpatounedouce34@gmail.com",
+};
+
+/* =====================================================================
+   LES ANIMAUX À L'ADOPTION
+   Pour ajouter un animal : copier un bloc { ... }, changer les textes
+   et mettre ses photos dans le dossier "images/".
+   Pour retirer un animal adopté : supprimer son bloc.
+   ===================================================================== */
+const ANIMAUX = [
+  {
+    id: "pizza",
+    nom: "Pizza",
+    espece: "Chat",
+    age: "14 ans",
+    sexe: "Mâle",
+    lieu: "Famille d'accueil à Montpellier",
+    badge: "Adoption SOS",
+    photos: ["pizza-3","pizza-2","pizza-5","pizza-4","pizza-1"],
+    faits: { "Âge": "14 ans", "Sexe": "Mâle", "Stérilisé": "Oui", "Identifié et vacciné": "Oui" },
+    note: {
+      titre: "Une adoption SOS",
+      texte: "Pour son confort et compte tenu de son âge, nous souhaitons trouver à Pizza une famille prête à lui offrir une adoption SOS : des adoptants compréhensifs et bienveillants, avec un foyer calme et sécurisant."
+    },
+    sections: [
+      { titre: "Caractère", intro: "Ne vous fiez pas à son âge ! Pizza est toujours aussi :", liste: [
+        "Actif et joueur",
+        "Très, très câlin : il adore les moments de tendresse !",
+        "Bavard : il aime discuter et se faire entendre !"
+      ]},
+      { titre: "Besoins spécifiques", texte: "Environnement calme privilégié, sans enfants en bas âge. Ne tolère pas ses congénères." },
+      { titre: "Santé", texte: "Pizza a un souffle au cœur qui doit être suivi par un vétérinaire. Il a aussi un peu d'asthme, mais pour l'instant c'est stable. Malgré ses particularités, il conserve son énergie et sa joie de vivre." },
+      { titre: "Pourquoi adopter un senior ?", texte: "Parce que les vieux chats ont encore tant d'amour à donner. Parce que 14 ans ne sont pas une raison de passer inaperçu, et parce que Pizza mérite lui aussi de connaître le bonheur d'avoir SA famille. 💗" },
+    ]
+  },
+  {
+    id: "tarzan",
+    nom: "Tarzan",
+    espece: "Chat",
+    age: "4 ans",
+    sexe: "Mâle",
+    lieu: "Famille d'accueil à Castelnau-le-Lez",
+    badge: null,
+    photos: ["tarzan-1","tarzan-2","tarzan-3","tarzan-4","tarzan-5"],
+    faits: { "Âge": "4 ans", "Sexe": "Mâle", "Castré": "Oui", "Identifié": "Oui" },
+    sections: [
+      { titre: "Caractère", texte: "Très sociable et proche de l'humain, Tarzan s'adapte rapidement à un nouvel environnement. Câlin et affectueux, il adore les caresses, se laisse porter et aime jouer, surtout avec des clochettes ! Il sait aussi montrer ses limites en mordillant lorsqu'il est trop sollicité ou excité pendant le jeu. Petit acrobate, il adore grimper en hauteur et tente même d'ouvrir les fenêtres, d'où son nom : Tarzan !" },
+      { titre: "Besoins spécifiques", texte: "Tarzan est un grand gourmand ! Avec ses 8 kg, il a besoin de perdre un peu de poids. Il faudra donc rationner ses croquettes et privilégier une alimentation adaptée, comme des croquettes light." },
+      { titre: "Compatibilités", texte: "Tarzan s'adapte rapidement à ses congénères après un petit temps d'adaptation. Un extérieur sécurisé et des espaces en hauteur seraient l'idéal pour son épanouissement !" },
+      { titre: "Famille idéale", texte: "Une famille aimante, présente et prête à lui offrir toute l'affection qu'il réclame ! Tarzan est un chat très proche de l'humain, qui adore partager des moments de tendresse et de jeu. Il fera le bonheur d'un foyer qui saura lui accorder de l'attention, lui offrir de quoi grimper et veiller à son alimentation." },
+    ]
+  },
+  {
+    id: "charly",
+    nom: "Charly",
+    espece: "Chien",
+    age: "1 an",
+    sexe: "Mâle",
+    lieu: "En garderie à Montpellier",
+    badge: "Cherche aussi famille d'accueil",
+    urgent: true,
+    photos: ["charly-1","charly-2","charly-3","charly-4","charly-5"],
+    faits: { "Âge": "1 an", "Sexe": "Mâle", "Castré": "Oui", "Identifié": "Oui" },
+    note: {
+      titre: "Charly est en garderie",
+      texte: "Il cherche une famille adoptante, mais aussi une famille d'accueil prête à faire un travail d'éducation avec lui."
+    },
+    sections: [
+      { titre: "Son histoire", texte: "Charly est un jeune chien qui n'a pas eu le bonheur de trouver un foyer aimant et compréhensif depuis le début de sa vie. Il a donc un retard d'éducation." },
+      { titre: "Caractère", texte: "C'est un peureux, qui a tendance à grogner quand il a peur. Il est très réceptif à tous les bruits." },
+      { titre: "Famille idéale", liste: [
+        "Une famille connaissant les chiens et prête à travailler sur son éducation",
+        "Un environnement calme",
+        "Une famille présente : il a peur tout seul et peut aboyer ou pleurer",
+        "Pas de chat : il ne s'entend pas avec eux"
+      ]},
+    ]
+  },
+];
+
+/* ===================================================================== */
+
+const ICONES = {
+  lieu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  fleche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  patte: '<svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="15" rx="6" ry="8"/><ellipse cx="39" cy="15" rx="6" ry="8"/><ellipse cx="51" cy="26" rx="6" ry="8"/></svg>',
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = n => `images/${n}.webp`;
+const lienWhatsApp = msg => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;
+const lienMail = (sujet) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(sujet)}`;
+
+/* Contact général */
+document.getElementById("wa-general").href = lienWhatsApp("Bonjour Patoune Douce ! Je vous contacte depuis votre site.");
+document.getElementById("mail-general").href = lienMail("Contact depuis le site");
+const tel = document.getElementById("tel-general");
+tel.textContent = CONTACT.telAffiche; tel.href = "tel:+" + CONTACT.whatsapp;
+const mt = document.getElementById("mail-texte");
+mt.textContent = CONTACT.email; mt.href = "mailto:" + CONTACT.email;
+document.getElementById("annee").textContent = new Date().getFullYear();
+document.getElementById("compteur").textContent =
+  `${ANIMAUX.length} ${ANIMAUX.length > 1 ? "compagnons attendent" : "compagnon attend"} leur famille`;
+
+/* Pattes décoratives */
+const paws = document.getElementById("paws");
+[[6,18,-20],[14,62,15],[84,22,25],[91,66,-10],[74,80,5]].forEach(([x,y,r]) => {
+  paws.insertAdjacentHTML("beforeend", ICONES.patte.replace("<svg", `<svg style="left:${x}%;top:${y}%;transform:rotate(${r}deg)"`));
+});
+
+/* Cartes */
+document.getElementById("grille").innerHTML = ANIMAUX.map(a => `
+  <button class="card" type="button" data-id="${a.id}" aria-label="Voir la fiche de ${esc(a.nom)}">
+    <div class="photo">
+      <img src="${img(a.photos[0])}" alt="${esc(a.nom)}" loading="lazy">
+      ${a.badge ? `<span class="badge${a.urgent ? " urgent" : ""}">${esc(a.badge)}</span>` : ""}
+    </div>
+    <div class="body">
+      <h2>${esc(a.nom)}</h2>
+      <div class="meta"><span>${esc(a.espece)}</span><span>${esc(a.sexe)}</span><span>${esc(a.age)}</span></div>
+      <div class="lieu">${ICONES.lieu}${esc(a.lieu)}</div>
+      <div class="more">Voir sa fiche ${ICONES.fleche}</div>
+    </div>
+  </button>`).join("");
+
+/* Fiche détaillée */
+const dlg = document.getElementById("fiche");
+const contenu = document.getElementById("fiche-contenu");
+
+function section(s){
+  let h = `<section><h3>${esc(s.titre)}</h3>`;
+  if (s.intro) h += `<p>${esc(s.intro)}</p>`;
+  if (s.texte) h += `<p>${esc(s.texte)}</p>`;
+  if (s.liste) h += `<ul${s.intro ? ' style="margin-top:8px"' : ""}>${s.liste.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+  return h + `</section>`;
+}
+
+function ouvrir(id, maj = true){
+  const a = ANIMAUX.find(x => x.id === id);
+  if (!a) return;
+  contenu.innerHTML = `
+    <div class="gal">
+      <div class="main"><img id="photo-principale" src="${img(a.photos[0])}" alt="${esc(a.nom)}"></div>
+      ${a.photos.length > 1 ? `<div class="thumbs">${a.photos.map((p,i) => `
+        <button type="button" data-photo="${p}" aria-label="Photo ${i+1} de ${esc(a.nom)}" aria-current="${i===0}">
+          <img src="${img(p)}" alt="" loading="lazy">
+        </button>`).join("")}</div>` : ""}
+    </div>
+    <div class="info">
+      <h2 id="fiche-nom">${esc(a.nom)}</h2>
+      <p class="sous">${esc(a.espece)} · ${esc(a.lieu)}</p>
+      <dl class="faits">${Object.entries(a.faits).map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${a.note ? `<div class="note"><strong>${esc(a.note.titre)}</strong>${esc(a.note.texte)}</div>` : ""}
+      ${a.sections.map(section).join("")}
+      <div class="cta">
+        <a class="pill bleu" target="_blank" rel="noopener" href="${lienWhatsApp(`Bonjour ! Je suis intéressé(e) par ${a.nom}, vu sur votre site.`)}">
+          ${document.querySelector("#wa-general svg").outerHTML} WhatsApp
+        </a>
+        <a class="pill noir" href="${lienMail(`${a.nom} : demande d'information`)}">
+          ${document.querySelector("#mail-general svg").outerHTML} E-mail
+        </a>
+      </div>
+    </div>`;
+  contenu.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
+    document.getElementById("photo-principale").src = img(b.dataset.photo);
+    contenu.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-current", x === b));
+  }));
+  if (!dlg.open) dlg.showModal();
+  contenu.querySelector(".info").scrollTop = 0;
+  contenu.scrollTop = 0;
+  if (maj) history.replaceState(null, "", "#" + a.id);
+}
+
+document.getElementById("grille").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (c) ouvrir(c.dataset.id);
+});
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+});
+dlg.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+
+/* Lien direct vers une fiche : monsite.fr/#pizza */
+if (location.hash) ouvrir(location.hash.slice(1), false);
+window.addEventListener("hashchange", () => ouvrir(location.hash.slice(1), false));
+</script>
+</body>
+</html>
