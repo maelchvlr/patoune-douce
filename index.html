@@ -101,6 +101,7 @@
   .info .sous{margin-top:8px;font-weight:700;opacity:.8}
   .faits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0}
   .faits div{background:var(--ciel-2);border-radius:14px;padding:10px 14px}
+  .faits div:last-child:nth-child(odd){grid-column:1/-1}
   .faits dt{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
   .faits dd{font-weight:700}
   .note{background:var(--bleu);color:var(--blanc);border-radius:18px;padding:16px 18px;margin-bottom:22px;font-weight:600}
@@ -246,13 +247,14 @@ const ANIMAUX = [
     id: "charly",
     nom: "Charly",
     espece: "Chien",
+    race: "Croisé border collie",
     age: "1 an",
     sexe: "Mâle",
     lieu: "En garderie à Lunel-Viel",
     badge: "Cherche aussi famille d'accueil",
     urgent: true,
     photos: ["charly-1","charly-2","charly-3","charly-4","charly-5"],
-    faits: { "Âge": "1 an", "Sexe": "Mâle", "Castré": "Oui", "Identifié": "Oui" },
+    faits: { "Race": "Croisé border collie", "Âge": "1 an", "Sexe": "Mâle", "Castré": "Oui", "Identifié": "Oui" },
     note: {
       titre: "Charly est en garderie",
       texte: "Il cherche une famille adoptante, mais aussi une famille d'accueil prête à faire un travail d'éducation avec lui."
@@ -310,7 +312,7 @@ document.getElementById("grille").innerHTML = ANIMAUX.map(a => `
     </div>
     <div class="body">
       <h2>${esc(a.nom)}</h2>
-      <div class="meta"><span>${esc(a.espece)}</span><span>${esc(a.sexe)}</span><span>${esc(a.age)}</span></div>
+      <div class="meta"><span>${esc(a.espece)}</span>${a.race ? `<span>${esc(a.race)}</span>` : ""}<span>${esc(a.sexe)}</span><span>${esc(a.age)}</span></div>
       <div class="lieu">${ICONES.lieu}${esc(a.lieu)}</div>
       <div class="more">Voir sa fiche ${ICONES.fleche}</div>
     </div>
@@ -341,7 +343,7 @@ function ouvrir(id, maj = true){
     </div>
     <div class="info">
       <h2 id="fiche-nom">${esc(a.nom)}</h2>
-      <p class="sous">${esc(a.espece)} · ${esc(a.lieu)}</p>
+      <p class="sous">${esc(a.espece)}${a.race ? ` · ${esc(a.race)}` : ""} · ${esc(a.lieu)}</p>
       <dl class="faits">${Object.entries(a.faits).map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${a.note ? `<div class="note"><strong>${esc(a.note.titre)}</strong>${esc(a.note.texte)}</div>` : ""}
       ${a.sections.map(section).join("")}
